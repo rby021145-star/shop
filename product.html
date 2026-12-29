@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل القطعة | الربيع — Rabea</title>
+  <script>
+    if (localStorage.getItem('rabea_theme_v1') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-[72px] flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <a href="index.html" class="inline-flex items-center gap-gutter-sm rounded-sm">
+            <span class="font-display text-headline-sm text-light-on-surface dark:text-dark-on-surface">الربيع</span>
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tracking-wide">RABEA</span>
+          </a>
+        </div>
+
+        <nav aria-label="التنقل الرئيسي" class="hidden md:block">
+          <ul class="flex items-center gap-gutter-xl">
+            <li><a href="index.html?filter=all#collection" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">التشكيلة</a></li>
+            <li><a href="index.html?filter=linen#collection" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">كتان طبيعي</a></li>
+            <li><a href="index.html?filter=outerwear#collection" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">معاطف خفيفة</a></li>
+            <li><a href="admin.html" class="inline-flex items-center gap-1 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">tune</span><span>إدارة المتجر</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle-btn" type="button" aria-label="التبديل للوضع الداكن" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+          <button id="open-cart-btn" type="button" aria-label="فتح سلة التسوق" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-on-surface dark:bg-dark-primary text-light-surface-container-lowest dark:text-dark-on-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span>السلة</span>
+            <span id="cart-count" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-sm tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-8 md:py-section">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <!-- Breadcrumb -->
+        <nav aria-label="مسار التنقل" class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <a href="index.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            <span>العودة للتشكيلة</span>
+          </a>
+          <span class="font-label text-label-sm">/</span>
+          <span id="breadcrumb-category" class="font-label text-label-sm">كتان طبيعي</span>
+          <span class="font-label text-label-sm">/</span>
+          <span id="breadcrumb-name" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">قميص الربيع الكلاسيكي</span>
+        </nav>
+
+        <!-- Product Detail Container -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-6 md:p-10 shadow-sm">
+          <!-- Gallery Column -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <div class="aspect-square rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+              <img id="main-product-image" src="assets/images/product_sage_shirt.jpg" alt="صورة المنتج" class="w-full h-full object-cover">
+            </div>
+            <div id="gallery-thumbs" class="grid grid-cols-3 gap-gutter-md" role="group" aria-label="صور المنتج"></div>
+          </div>
+
+          <!-- Product Info Column -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span id="product-category-pill" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary px-3.5 py-1 font-label text-label-sm">كتان طبيعي</span>
+                <span id="product-stock-label" class="font-label text-label-sm text-light-primary dark:text-dark-primary">متوفر للشحن الفوري</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-3">
+                <h1 id="product-title" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">قميص الربيع الكلاسيكي</h1>
+                <button id="detail-wishlist-btn" type="button" aria-label="إضافة للمفضلة" class="w-11 h-11 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center justify-center shrink-0 hover:bg-light-surface-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+
+              <p id="product-price" class="font-headline text-headline-sm text-light-secondary dark:text-dark-secondary tabular-nums">1,450 ج.م</p>
+            </div>
+
+            <p id="product-description" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty"></p>
+
+            <!-- Color Swatches -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">اللون:</span>
+                <span id="selected-color-label" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+              </div>
+              <div id="color-swatches" class="flex items-center gap-gutter-md" role="group" aria-label="اختيار اللون"></div>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">المقاس:</span>
+                  <span id="selected-size-label" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">M</span>
+                </div>
+                <button id="open-size-guide-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">straighten</span>
+                  <span>دليل المقاسات</span>
+                </button>
+              </div>
+
+              <div id="size-pills" class="grid grid-cols-4 gap-gutter-sm" role="group" aria-label="اختيار المقاس"></div>
+            </div>
+
+            <!-- Quantity & Add to Cart -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <div class="inline-flex items-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-2 py-1.5 gap-gutter-md">
+                <button id="qty-dec" type="button" aria-label="إنقاص الكمية" class="w-8 h-8 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container">-</button>
+                <span id="qty-value" class="font-label text-label-lg tabular-nums w-6 text-center">1</span>
+                <button id="qty-inc" type="button" aria-label="زيادة الكمية" class="w-8 h-8 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container">+</button>
+              </div>
+
+              <button id="add-detail-to-cart" type="button" class="flex-1 min-w-[180px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-6 py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container disabled:opacity-50 disabled:cursor-not-allowed">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                <span id="add-detail-label">أضف للسلة</span>
+              </button>
+
+              <button id="buy-now-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary px-6 py-3.5 font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                <span>اشترِ الآن</span>
+              </button>
+            </div>
+
+            <!-- Specifications -->
+            <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-5 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between py-1 gap-4">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">الخامة</span>
+                <span id="spec-fabric" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-left"></span>
+              </div>
+              <div class="flex items-center justify-between py-1 gap-4">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">القصّة</span>
+                <span id="spec-fit" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-left"></span>
+              </div>
+              <div class="flex items-center justify-between py-1 gap-4">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">العناية</span>
+                <span id="spec-care" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-left"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related Products -->
+        <section id="related-section" class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">أكملي إطلالتك من الربيع</h2>
+          <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low py-8">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-baseline gap-gutter-sm">
+          <span class="font-display text-headline-sm text-light-on-surface dark:text-dark-on-surface">الربيع</span>
+          <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">أزياء عصرية بخامات طبيعية</span>
+        </div>
+        <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 الربيع Rabea. جميع الحقوق محفوظة.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-40 bg-light-on-surface/40 flex justify-start" hidden>
+    <aside role="dialog" aria-modal="true" aria-label="قائمة التنقل" class="w-72 max-w-[85vw] bg-light-surface-container-lowest dark:bg-dark-surface-container-low h-full border-l border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-gutter-lg shadow-xl">
+      <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
+        <span class="font-display text-headline-sm">الربيع RABEA</span>
+        <button id="close-mobile-nav-btn" type="button" aria-label="إغلاق القائمة" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-gutter-sm">
+        <a href="index.html" class="px-3 py-2.5 rounded-sm font-title text-title-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container">التشكيلة</a>
+        <a href="index.html?filter=linen#collection" class="px-3 py-2.5 rounded-sm font-title text-title-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container">كتان طبيعي</a>
+        <a href="index.html?filter=outerwear#collection" class="px-3 py-2.5 rounded-sm font-title text-title-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container">معاطف خفيفة</a>
+        <a href="admin.html" class="px-3 py-2.5 rounded-sm font-title text-title-md text-light-primary dark:text-dark-primary">لوحة التاجر</a>
+      </nav>
+    </aside>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-backdrop" class="fixed inset-0 z-40 bg-light-on-surface/40 flex justify-end" hidden>
+    <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" class="w-full max-w-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low h-full border-r border-light-outline-variant dark:border-dark-outline-variant shadow-xl flex flex-col">
+      <div class="px-6 py-5 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+        <h2 id="cart-drawer-title" class="font-headline text-headline-sm">سلة التسوق</h2>
+        <button id="close-cart-btn" type="button" aria-label="إغلاق سلة التسوق" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 flex flex-col gap-gutter-md">
+        <div id="cart-empty" class="my-auto text-center flex flex-col items-center gap-gutter-sm py-12">
+          <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">shopping_bag</span>
+          <p class="font-title text-title-md">سلة التسوق فارغة</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">أضف قطعك المفضلة من تشكيلة الربيع لتظهر هنا.</p>
+        </div>
+        <div id="cart-list" class="flex flex-col gap-gutter-md" hidden></div>
+      </div>
+      <div id="cart-footer" class="p-6 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-md" hidden>
+        <p id="cart-shipping-note" class="font-label text-label-sm text-light-primary dark:text-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm px-3 py-2"></p>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">الإجمالي</span>
+          <span id="cart-total" class="font-title text-title-md tabular-nums">0 ج.م</span>
+        </div>
+        <button id="checkout-btn" type="button" class="w-full rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-3.5 font-label text-label-lg hover:bg-light-primary-container">
+          <span>إتمام الطلب</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div id="size-guide-modal" class="fixed inset-0 z-40 bg-light-on-surface/40 flex items-center justify-center p-4" hidden>
+    <div role="dialog" aria-modal="true" aria-labelledby="size-guide-title" class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="size-guide-title" class="font-headline text-headline-sm">دليل المقاسات</h2>
+        <button id="close-size-guide-btn" type="button" aria-label="إغلاق دليل المقاسات" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">القياسات لقصّة مريحة ومنسدلة.</p>
+        <div class="inline-flex items-center gap-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container p-1">
+          <button type="button" data-size-unit="cm" aria-pressed="true" class="rounded-full px-3 py-1 font-label text-label-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">سم</button>
+          <button type="button" data-size-unit="in" aria-pressed="false" class="rounded-full px-3 py-1 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">إنش</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-sm border border-light-outline-variant dark:border-dark-outline-variant">
+        <table class="w-full text-right border-collapse">
+          <thead class="bg-light-surface-container dark:bg-dark-surface-container">
+            <tr>
+              <th class="p-3 font-label text-label-lg">المقاس</th>
+              <th class="p-3 font-label text-label-lg">الصدر</th>
+              <th class="p-3 font-label text-label-lg">الخصر</th>
+              <th class="p-3 font-label text-label-lg">الطول</th>
+            </tr>
+          </thead>
+          <tbody id="size-guide-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-body text-body-md tabular-nums">
+            <tr><td class="p-3 font-bold">S</td><td class="p-3">92 - 96</td><td class="p-3">72 - 76</td><td class="p-3">68</td></tr>
+            <tr><td class="p-3 font-bold">M</td><td class="p-3">98 - 102</td><td class="p-3">78 - 82</td><td class="p-3">70</td></tr>
+            <tr><td class="p-3 font-bold">L</td><td class="p-3">104 - 108</td><td class="p-3">84 - 88</td><td class="p-3">72</td></tr>
+            <tr><td class="p-3 font-bold">XL</td><td class="p-3">110 - 116</td><td class="p-3">90 - 96</td><td class="p-3">74</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script>
+    RabeaUI.initThemeAndShell();
+    const cartDrawer = RabeaUI.initCartDrawer();
+    RabeaUI.initSizeGuideModal();
+
+    const params = new URLSearchParams(window.location.search);
+    const allProducts = RabeaStore.getProducts();
+    const requestedId = params.get('id');
+    const product =
+      allProducts.find((p) => p.id === requestedId) ||
+      allProducts.find((p) => p.visible) ||
+      allProducts[0];
+
+    document.title = `${product.name} | الربيع — Rabea`;
+
+    const mainImage = document.getElementById('main-product-image');
+    const galleryContainer = document.getElementById('gallery-thumbs');
+    const swatchesContainer = document.getElementById('color-swatches');
+    const selectedColorLabel = document.getElementById('selected-color-label');
+    const sizesContainer = document.getElementById('size-pills');
+    const selectedSizeLabel = document.getElementById('selected-size-label');
+    const qtyDecBtn = document.getElementById('qty-dec');
+    const qtyIncBtn = document.getElementById('qty-inc');
+    const qtyValueEl = document.getElementById('qty-value');
+    const addDetailBtn = document.getElementById('add-detail-to-cart');
+    const addDetailLabel = document.getElementById('add-detail-label');
+    const buyNowBtn = document.getElementById('buy-now-btn');
+    const wishBtn = document.getElementById('detail-wishlist-btn');
+
+    document.getElementById('breadcrumb-category').textContent = product.category;
+    document.getElementById('breadcrumb-name').textContent = product.name;
+    document.getElementById('product-category-pill').textContent = product.category;
+    document.getElementById('product-title').textContent = product.name;
+    document.getElementById('product-price').textContent = RabeaUI.formatPrice(product.price);
+    document.getElementById('product-description').textContent =
+      product.description || 'قطعة مصممة بعناية من خامات طبيعية عالية الجودة لتناسب إطلالتك اليومية.';
+
+    const specs = product.specs || {
+      fabric: '100% خامات طبيعية مختارة',
+      fit: 'مريحة ومنسدلة',
+      care: 'غسيل بارد لطيف',
+    };
+    document.getElementById('spec-fabric').textContent = specs.fabric;
+    document.getElementById('spec-fit').textContent = specs.fit;
+    document.getElementById('spec-care').textContent = specs.care;
+
+    const stockEl = document.getElementById('product-stock-label');
+    if (product.stock <= 0) {
+      stockEl.textContent = 'نفد المخزون حالياً';
+      stockEl.className = 'font-label text-label-sm text-light-error dark:text-dark-error';
+      addDetailBtn.disabled = true;
+      buyNowBtn.disabled = true;
+      addDetailLabel.textContent = 'غير متوفر حالياً';
+    } else if (product.stock <= 5) {
+      stockEl.textContent = `متبقي ${product.stock} قطع فقط`;
+      stockEl.className = 'font-label text-label-sm text-light-secondary dark:text-dark-secondary';
+    } else {
+      stockEl.textContent = `متوفر للشحن الفوري (${product.stock} قطعة)`;
+    }
+
+    const colors =
+      product.colors && product.colors.length
+        ? product.colors
+        : [{ name: 'اللون الأساسي', swatchHex: '#4A6B5D', img: product.img }];
+
+    const gallery =
+      product.gallery && product.gallery.length
+        ? product.gallery
+        : [{ src: product.img, alt: product.name }];
+
+    const sizes = product.sizes && product.sizes.length ? product.sizes : ['S', 'M', 'L', 'XL'];
+
+    let selectedColor = colors[0].name;
+    let selectedImg = colors[0].img || product.img;
+    let selectedSize = sizes.includes('M') ? 'M' : sizes[0];
+    let qty = 1;
+
+    mainImage.src = selectedImg;
+    mainImage.alt = `${product.name} — ${selectedColor}`;
+    selectedColorLabel.textContent = selectedColor;
+    selectedSizeLabel.textContent = selectedSize;
+
+    // Render Gallery
+    gallery.forEach((g, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', String(idx === 0));
+      btn.className =
+        idx === 0
+          ? 'gallery-thumb aspect-square rounded-sm overflow-hidden border-2 border-light-primary dark:border-dark-primary bg-light-surface-container transition-opacity'
+          : 'gallery-thumb aspect-square rounded-sm overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container opacity-80 hover:opacity-100 transition-opacity';
+      btn.innerHTML = `<img src="${RabeaUI.escapeHtml(g.src)}" alt="${RabeaUI.escapeHtml(g.alt)}" class="w-full h-full object-cover" />`;
+      btn.addEventListener('click', () => {
+        mainImage.src = g.src;
+        mainImage.alt = g.alt;
+        galleryContainer.querySelectorAll('.gallery-thumb').forEach((t) => {
+          const active = t === btn;
+          t.setAttribute('aria-pressed', String(active));
+          t.className = active
+            ? 'gallery-thumb aspect-square rounded-sm overflow-hidden border-2 border-light-primary dark:border-dark-primary bg-light-surface-container transition-opacity'
+            : 'gallery-thumb aspect-square rounded-sm overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container opacity-80 hover:opacity-100 transition-opacity';
+        });
+      });
+      galleryContainer.appendChild(btn);
+    });
+
+    // Render Color Swatches
+    colors.forEach((c, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', c.name);
+      btn.setAttribute('aria-pressed', String(idx === 0));
+      btn.style.backgroundColor = c.swatchHex || '#4A6B5D';
+      btn.className =
+        idx === 0
+          ? 'color-swatch w-10 h-10 rounded-full border border-light-outline-variant ring-2 ring-offset-2 ring-light-on-surface dark:ring-dark-primary transition-transform hover:scale-105'
+          : 'color-swatch w-10 h-10 rounded-full border border-light-outline-variant transition-transform hover:scale-105';
+      btn.addEventListener('click', () => {
+        selectedColor = c.name;
+        selectedImg = c.img || product.img;
+        selectedColorLabel.textContent = selectedColor;
+        mainImage.src = selectedImg;
+        mainImage.alt = `${product.name} — ${selectedColor}`;
+        swatchesContainer.querySelectorAll('.color-swatch').forEach((s) => {
+          const active = s === btn;
+          s.setAttribute('aria-pressed', String(active));
+          s.classList.toggle('ring-2', active);
+          s.classList.toggle('ring-offset-2', active);
+          s.classList.toggle('ring-light-on-surface', active);
+          s.classList.toggle('dark:ring-dark-primary', active);
+        });
+      });
+      swatchesContainer.appendChild(btn);
+    });
+
+    // Render Size Pills
+    sizes.forEach((size) => {
+      const active = size === selectedSize;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', String(active));
+      btn.className = active
+        ? 'size-pill rounded-sm py-3 border border-light-on-surface dark:border-dark-primary bg-light-on-surface dark:bg-dark-primary text-light-surface-container-lowest dark:text-dark-on-primary font-label text-label-lg transition-colors'
+        : 'size-pill rounded-sm py-3 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors hover:border-light-on-surface';
+      btn.textContent = size;
+      btn.addEventListener('click', () => {
+        selectedSize = size;
+        selectedSizeLabel.textContent = size;
+        sizesContainer.querySelectorAll('.size-pill').forEach((p) => {
+          const isCurrent = p === btn;
+          p.setAttribute('aria-pressed', String(isCurrent));
+          p.className = isCurrent
+            ? 'size-pill rounded-sm py-3 border border-light-on-surface dark:border-dark-primary bg-light-on-surface dark:bg-dark-primary text-light-surface-container-lowest dark:text-dark-on-primary font-label text-label-lg transition-colors'
+            : 'size-pill rounded-sm py-3 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors hover:border-light-on-surface';
+        });
+      });
+      sizesContainer.appendChild(btn);
+    });
+
+    // Wishlist button
+    function renderWishBtn() {
+      const fav = RabeaStore.isWishlisted(product.id);
+      const icon = wishBtn.querySelector('.material-symbols-outlined');
+      icon.style.fontVariationSettings = `'FILL' ${fav ? 1 : 0}`;
+      wishBtn.classList.toggle('text-light-secondary', fav);
+      wishBtn.classList.toggle('dark:text-dark-secondary', fav);
+    }
+    renderWishBtn();
+    wishBtn.addEventListener('click', () => {
+      const added = RabeaStore.toggleWishlist(product.id);
+      renderWishBtn();
+      RabeaUI.showToast(added ? 'تمت الإضافة للمفضلة' : 'تمت الإزالة من المفضلة', 'info');
+    });
+
+    // Quantity
+    qtyDecBtn.addEventListener('click', () => {
+      if (qty > 1) {
+        qty -= 1;
+        qtyValueEl.textContent = String(qty);
+      }
+    });
+    qtyIncBtn.addEventListener('click', () => {
+      if (qty < Math.max(1, product.stock)) {
+        qty += 1;
+        qtyValueEl.textContent = String(qty);
+      } else {
+        RabeaUI.showToast(`الكمية المتاحة بالمخزون ${product.stock} فقط`, 'info');
+      }
+    });
+
+    addDetailBtn.addEventListener('click', () => {
+      const res = RabeaStore.addToCart({
+        id: product.id,
+        color: selectedColor,
+        size: selectedSize,
+        qty,
+        img: selectedImg,
+      });
+      if (res.ok) {
+        cartDrawer.open();
+        RabeaUI.showToast(`تمت إضافة ${res.added} قطعة إلى السلة`, 'success');
+      } else if (res.reason === 'max_stock') {
+        RabeaUI.showToast(`الحد الأقصى بالمخزون (${res.stock}) موجود بالفعل في سلتك`, 'error');
+      }
+    });
+
+    buyNowBtn.addEventListener('click', () => {
+      const res = RabeaStore.addToCart({
+        id: product.id,
+        color: selectedColor,
+        size: selectedSize,
+        qty,
+        img: selectedImg,
+      });
+      if (res.ok || RabeaStore.getCartSummary().count > 0) {
+        window.location.href = 'checkout.html';
+      } else {
+        RabeaUI.showToast('هذه القطعة غير متوفرة حالياً', 'error');
+      }
+    });
+
+    // Related Products
+    const relatedGrid = document.getElementById('related-grid');
+    const related = allProducts.filter((p) => p.visible && p.id !== product.id).slice(0, 3);
+    if (related.length === 0) {
+      document.getElementById('related-section').hidden = true;
+    } else {
+      related.forEach((rel) => {
+        const card = document.createElement('a');
+        card.href = `product.html?id=${encodeURIComponent(rel.id)}`;
+        card.className =
+          'rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-md transition-transform duration-card-hover ease-card-hover';
+        card.innerHTML = `
+          <div class="aspect-square bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+            <img src="${RabeaUI.escapeHtml(rel.img)}" alt="${RabeaUI.escapeHtml(rel.name)}" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4 flex items-center justify-between gap-2">
+            <div>
+              <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${RabeaUI.escapeHtml(rel.category)}</span>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${RabeaUI.escapeHtml(rel.name)}</h3>
+            </div>
+            <span class="font-title text-title-md text-light-secondary dark:text-dark-secondary tabular-nums shrink-0">${RabeaUI.formatPrice(rel.price)}</span>
+          </div>
+        `;
+        relatedGrid.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إتمام الطلب | الربيع — Rabea</title>
+  <script>
+    if (localStorage.getItem('rabea_theme_v1') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Focused Checkout Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-[72px] flex items-center justify-between gap-gutter-md">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm rounded-sm">
+          <span class="font-display text-headline-sm text-light-on-surface dark:text-dark-on-surface">الربيع</span>
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tracking-wide">RABEA</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span>دفع آمن ومشفّر</span>
+          </span>
+          <button id="theme-toggle-btn" type="button" aria-label="التبديل للوضع الداكن" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="index.html" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-4 py-2 font-label text-label-lg hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            <span>العودة للمتجر</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-8 md:py-section">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-lg">
+        <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">إتمام الطلب</h1>
+
+        <!-- Empty Cart State -->
+        <section id="checkout-empty" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-12 text-center flex flex-col items-center gap-gutter-md" hidden>
+          <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">shopping_bag</span>
+          <h2 class="font-headline text-headline-sm">سلة التسوق فارغة حالياً</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">أضف بعض قطع تشكيلة الربيع إلى سلتك أولاً لتتمكن من إتمام طلبك.</p>
+          <a href="index.html#collection" class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-7 py-3 font-label text-label-lg">تصفح التشكيلة</a>
+        </section>
+
+        <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Shipping & Payment Column -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <!-- Shipping Information -->
+            <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 md:p-8 flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm border-b border-light-surface-container dark:border-dark-outline-variant pb-3">بيانات الشحن والتوصيل</h2>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="full-name" class="font-label text-label-lg">الاسم الكامل</label>
+                <input id="full-name" type="text" required placeholder="مثال: سلمى محمود" value="سلمى محمود" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="phone" class="font-label text-label-lg">رقم الهاتف</label>
+                  <input id="phone" type="tel" required pattern="[0-9+\s-]{8,16}" placeholder="01012345678" value="01012345678" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-body text-body-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="email" class="font-label text-label-lg">البريد الإلكتروني</label>
+                  <input id="email" type="email" required placeholder="name@example.com" value="salma@example.com" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="city" class="font-label text-label-lg">المحافظة</label>
+                  <select id="city" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="القاهرة">القاهرة</option>
+                    <option value="الجيزة">الجيزة</option>
+                    <option value="الإسكندرية">الإسكندرية</option>
+                    <option value="المنصورة">المنصورة</option>
+                    <option value="طنطا">طنطا</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                  <label for="address" class="font-label text-label-lg">العنوان بالتفصيل</label>
+                  <input id="address" type="text" required placeholder="الشارع، رقم العمارة، الدور" value="14 شارع البرازيل، الزمالك" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </div>
+            </section>
+
+            <!-- Delivery Method -->
+            <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 md:p-8 flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm border-b border-light-surface-container dark:border-dark-outline-variant pb-3">طريقة التوصيل</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label data-radio-card="shipping" class="flex items-start gap-gutter-sm p-4 rounded-sm border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container cursor-pointer transition-colors">
+                  <input type="radio" name="shipping" value="0" data-method="standard" checked class="mt-1 text-light-primary focus:ring-light-primary">
+                  <div class="flex-1 flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <strong class="font-title text-title-md">شحن قياسي</strong>
+                      <span class="font-label text-label-lg text-light-primary dark:text-dark-primary">مجاني</span>
+                    </div>
+                    <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">خلال 2 – 3 أيام عمل</span>
+                  </div>
+                </label>
+
+                <label data-radio-card="shipping" class="flex items-start gap-gutter-sm p-4 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low cursor-pointer hover:border-light-on-surface transition-colors">
+                  <input type="radio" name="shipping" value="75" data-method="express" class="mt-1 text-light-primary focus:ring-light-primary">
+                  <div class="flex-1 flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <strong class="font-title text-title-md">توصيل سريع</strong>
+                      <span class="font-label text-label-lg tabular-nums">75 ج.م</span>
+                    </div>
+                    <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">في نفس اليوم داخل القاهرة</span>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Payment Method -->
+            <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 md:p-8 flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm border-b border-light-surface-container dark:border-dark-outline-variant pb-3">طريقة الدفع</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label data-radio-card="payment" class="flex items-center gap-gutter-sm p-4 rounded-sm border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container cursor-pointer transition-colors">
+                  <input type="radio" name="payment" value="card" checked class="text-light-primary focus:ring-light-primary">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">credit_card</span>
+                  <span class="font-title text-title-md">بطاقة بنكية</span>
+                </label>
+                <label data-radio-card="payment" class="flex items-center gap-gutter-sm p-4 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low cursor-pointer hover:border-light-on-surface transition-colors">
+                  <input type="radio" name="payment" value="cod" class="text-light-primary focus:ring-light-primary">
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">payments</span>
+                  <span class="font-title text-title-md">الدفع عند الاستلام</span>
+                </label>
+              </div>
+
+              <div id="card-fields" class="flex flex-col gap-gutter-md pt-2">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="card-number" class="font-label text-label-lg">رقم البطاقة</label>
+                  <input id="card-number" type="text" required dir="ltr" value="4291 8810 4421 1842" maxlength="19" class="text-right rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-body text-body-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="card-exp" class="font-label text-label-lg">تاريخ الانتهاء</label>
+                    <input id="card-exp" type="text" required dir="ltr" value="09/29" maxlength="5" class="text-right rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-body text-body-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="card-cvv" class="font-label text-label-lg">رمز الأمان</label>
+                    <input id="card-cvv" type="password" required value="482" maxlength="4" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-body text-body-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Order Summary Column -->
+          <aside class="lg:col-span-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 md:p-8 flex flex-col gap-gutter-md lg:sticky lg:top-24">
+            <h2 id="summary-heading" class="font-headline text-headline-sm border-b border-light-surface-container dark:border-dark-outline-variant pb-3">ملخص الطلب</h2>
+
+            <div id="checkout-items" class="flex flex-col gap-gutter-md"></div>
+
+            <!-- Promo Code -->
+            <div class="flex items-center gap-gutter-sm pt-2 border-t border-light-surface-container dark:border-dark-outline-variant">
+              <input id="promo-input" type="text" placeholder="كود الخصم (جرّب RABEA10)" aria-label="كود الخصم" class="flex-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2 font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="apply-promo-btn" type="button" class="rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-4 py-2 font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors">تطبيق</button>
+            </div>
+            <p id="promo-feedback" class="font-label text-label-sm" hidden></p>
+
+            <!-- Totals -->
+            <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-4 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">المجموع الفرعي</span>
+                <span id="subtotal-display" class="font-body text-body-md tabular-nums">0 ج.م</span>
+              </div>
+              <div id="discount-row" class="flex items-center justify-between" hidden>
+                <span class="font-body text-body-md text-light-primary dark:text-dark-primary">خصم (<span id="promo-code-label">RABEA10</span> • 10%)</span>
+                <span id="discount-display" class="font-body text-body-md text-light-primary dark:text-dark-primary tabular-nums">-0 ج.م</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">الشحن</span>
+                <span id="shipping-display" class="font-label text-label-lg text-light-primary dark:text-dark-primary">مجاني</span>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-light-surface-container dark:border-dark-outline-variant">
+                <span class="font-title text-title-md">الإجمالي</span>
+                <span id="grand-total" class="font-headline text-headline-sm text-light-secondary dark:text-dark-secondary tabular-nums">0 ج.م</span>
+              </div>
+            </div>
+
+            <button id="submit-order-btn" type="submit" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-7 py-3.5 font-label text-label-lg transition-colors hover:bg-light-primary-container">
+              <span id="submit-order-label" class="tabular-nums">تأكيد ودفع 0 ج.م</span>
+            </button>
+          </aside>
+        </form>
+      </div>
+    </main>
+
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low py-8">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-baseline gap-gutter-sm">
+          <span class="font-display text-headline-sm">الربيع</span>
+          <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">أزياء عصرية بخامات طبيعية</span>
+        </div>
+        <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 الربيع Rabea. جميع الحقوق محفوظة.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script>
+    RabeaUI.initThemeAndShell();
+
+    const checkoutEmpty = document.getElementById('checkout-empty');
+    const checkoutForm = document.getElementById('checkout-form');
+    const checkoutItemsEl = document.getElementById('checkout-items');
+    const summaryHeading = document.getElementById('summary-heading');
+    const subtotalDisplay = document.getElementById('subtotal-display');
+    const discountRow = document.getElementById('discount-row');
+    const discountDisplay = document.getElementById('discount-display');
+    const shippingDisplay = document.getElementById('shipping-display');
+    const grandTotalEl = document.getElementById('grand-total');
+    const submitLabel = document.getElementById('submit-order-label');
+
+    const shippingRadios = document.querySelectorAll('input[name="shipping"]');
+    const paymentRadios = document.querySelectorAll('input[name="payment"]');
+    const cardFields = document.getElementById('card-fields');
+    const cardInputs = [
+      document.getElementById('card-number'),
+      document.getElementById('card-exp'),
+      document.getElementById('card-cvv'),
+    ];
+    const promoInput = document.getElementById('promo-input');
+    const applyPromoBtn = document.getElementById('apply-promo-btn');
+    const promoFeedback = document.getElementById('promo-feedback');
+
+    let subtotal = 0;
+    let shippingCost = 0;
+    let shippingMethod = 'standard';
+    let paymentMethod = 'card';
+    let promoCode = '';
+    let discountRate = 0;
+
+    function syncRadioCardStyles(groupName) {
+      document.querySelectorAll(`label[data-radio-card="${groupName}"]`).forEach((label) => {
+        const input = label.querySelector('input[type="radio"]');
+        const active = input && input.checked;
+        label.classList.toggle('border-2', active);
+        label.classList.toggle('border-light-primary', active);
+        label.classList.toggle('dark:border-dark-primary', active);
+        label.classList.toggle('bg-light-surface-container-low', active);
+        label.classList.toggle('dark:bg-dark-surface-container', active);
+        label.classList.toggle('border', !active);
+        label.classList.toggle('border-light-outline-variant', !active);
+        label.classList.toggle('dark:border-dark-outline-variant', !active);
+        label.classList.toggle('bg-light-surface-container-lowest', !active);
+        label.classList.toggle('dark:bg-dark-surface-container-low', !active);
+      });
+    }
+
+    function updateTotals() {
+      const discount = Math.round(subtotal * discountRate);
+      const total = Math.max(0, subtotal - discount + shippingCost);
+      const formattedTotal = RabeaUI.formatPrice(total);
+
+      subtotalDisplay.textContent = RabeaUI.formatPrice(subtotal);
+      discountRow.hidden = discount <= 0;
+      discountDisplay.textContent = `-${RabeaUI.formatPrice(discount)}`;
+      shippingDisplay.textContent = shippingCost === 0 ? 'مجاني' : RabeaUI.formatPrice(shippingCost);
+      grandTotalEl.textContent = formattedTotal;
+      submitLabel.textContent =
+        paymentMethod === 'cod' ? `تأكيد الطلب (${formattedTotal})` : `تأكيد ودفع ${formattedTotal}`;
+    }
+
+    function renderCheckoutSummary() {
+      const summary = RabeaStore.getCartSummary();
+      subtotal = summary.subtotal;
+      const isEmpty = summary.count === 0;
+      checkoutEmpty.hidden = !isEmpty;
+      checkoutForm.hidden = isEmpty;
+      if (isEmpty) return;
+
+      summaryHeading.textContent = `ملخص الطلب (${summary.count})`;
+      checkoutItemsEl.innerHTML = summary.items
+        .map(
+          (item) => `
+          <div class="flex items-center gap-gutter-md">
+            <img src="${RabeaUI.escapeHtml(item.img)}" alt="${RabeaUI.escapeHtml(item.name)}" class="w-16 h-16 rounded-sm object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h3 class="font-title text-title-md truncate">${RabeaUI.escapeHtml(item.name)}</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${RabeaUI.escapeHtml(item.color)} • مقاس ${RabeaUI.escapeHtml(item.size)} • الكمية ${item.qty}</p>
+            </div>
+            <span class="font-title text-title-md tabular-nums shrink-0">${RabeaUI.formatPrice(item.price * item.qty)}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      updateTotals();
+    }
+
+    shippingRadios.forEach((radio) => {
+      radio.addEventListener('change', () => {
+        shippingCost = Number(radio.value);
+        shippingMethod = radio.dataset.method || 'standard';
+        syncRadioCardStyles('shipping');
+        updateTotals();
+      });
+    });
+
+    paymentRadios.forEach((radio) => {
+      radio.addEventListener('change', () => {
+        paymentMethod = radio.value;
+        const isCard = paymentMethod === 'card';
+        cardFields.hidden = !isCard;
+        cardInputs.forEach((inp) => {
+          inp.required = isCard;
+        });
+        syncRadioCardStyles('payment');
+        updateTotals();
+      });
+    });
+
+    applyPromoBtn.addEventListener('click', () => {
+      const code = promoInput.value.trim().toUpperCase();
+      promoFeedback.hidden = false;
+      if (code === 'RABEA10') {
+        promoCode = 'RABEA10';
+        discountRate = 0.10;
+        promoFeedback.className = 'font-label text-label-sm text-light-primary dark:text-dark-primary';
+        promoFeedback.textContent = 'تم تطبيق خصم 10% بنجاح!';
+      } else if (!code) {
+        promoCode = '';
+        discountRate = 0;
+        promoFeedback.hidden = true;
+      } else {
+        promoCode = '';
+        discountRate = 0;
+        promoFeedback.className = 'font-label text-label-sm text-light-error dark:text-dark-error';
+        promoFeedback.textContent = 'كود الخصم غير صحيح. جرّب RABEA10';
+      }
+      updateTotals();
+    });
+
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const summary = RabeaStore.getCartSummary();
+      if (summary.count === 0) {
+        renderCheckoutSummary();
+        return;
+      }
+
+      const discount = Math.round(summary.subtotal * discountRate);
+      const total = Math.max(0, summary.subtotal - discount + shippingCost);
+      const rawCard = document.getElementById('card-number').value.replace(/\s+/g, '');
+      const last4 = rawCard.slice(-4) || '1842';
+
+      const order = RabeaStore.createOrder({
+        customerName: document.getElementById('full-name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        city: document.getElementById('city').value,
+        address: document.getElementById('address').value.trim(),
+        shippingMethod,
+        shippingCost,
+        paymentMethod,
+        paymentLabel: paymentMethod === 'card' ? `بطاقة بنكية •••• ${last4}` : 'الدفع عند الاستلام',
+        promoCode,
+        discount,
+        subtotal: summary.subtotal,
+        total,
+        items: summary.items,
+      });
+
+      window.location.href = `order-confirmation.html?order=${encodeURIComponent(order.id)}`;
+    });
+
+    renderCheckoutSummary();
+  </script>
+</body>
+</html>
